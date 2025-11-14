@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Wish for Dua</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Preload Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Import Inter (for body text) and Dancing Script (for headings) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Use Inter as the default font */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Use Dancing Script for special cursive elements */
+        .font-cursive {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Keyframes for the floating heart/kiss animation */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh);
+                opacity: 0;
+            }
+        }
+
+        /* Class for the heart/kiss particles */
+        .particle {
+            position: fixed;
+            bottom: -50px; /* Start from below the screen */
+            font-size: 1.5rem;
+            animation-name: floatUp;
+            animation-timing-function: linear;
+            pointer-events: none;
+            /* We will set duration and left position with JS */
+        }
+        
+        /* Keyframes for the surprise message appearing */
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Animation class for the surprise message */
+        .surprise-animation {
+            animation: fadeInUp 0.5s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-200 via-rose-200 to-fuchsia-300 overflow-x-hidden">
+
+    <!-- Main content container -->
+    <div class="min-h-screen flex items-center justify-center p-4 sm:p-6">
+        
+        <!-- Card for the message -->
+        <div class="bg-white/90 backdrop-blur-sm p-6 md:p-10 rounded-2xl shadow-xl max-w-lg w-full text-center transform transition-all hover:scale-105 duration-500">
+            
+            <!-- Heart Icon -->
+            <svg class="w-16 h-16 text-pink-500 mx-auto mb-4 animate-pulse" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path>
+            </svg>
+
+            <!-- Heading -->
+            <h1 class="font-cursive text-4xl md:text-6xl font-extrabold text-pink-600 mb-4">
+                To my dearest Dua,
+            </h1>
+            
+            <!-- Your message -->
+            <!-- You can edit this part! -->
+            <p class="text-lg md:text-xl text-gray-700 leading-relaxed">
+                I just wanted to send a special wish your way.
+                Thinking of you always makes my day brighter. 
+                May your day be as wonderful and amazing as you are.
+            </p>
+
+            <!-- A spot for your favorite photos -->
+            <div class="grid grid-cols-2 gap-4 my-8">
+                <!-- PHOTO 1: Updated with the Imgur link. -->
+                <img src="https://i.imgur.com/oMXA5cN.jpeg" 
+                     alt="Photo of Dua and me" 
+                     class="rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 w-full h-auto aspect-square object-cover"
+                     onerror="this.src='https://placehold.co/200x200/fecdd3/b91c1c?text=Photo+1+Error'"/>
+                <!-- PHOTO 2: Updated with the new Imgur link. -->
+                <img src="https://i.imgur.com/ek42nMq.jpeg" 
+                     alt="A happy moment photo" 
+                     class="rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 w-full h-auto aspect-square object-cover"
+                     onerror="this.src='https://placehold.co/200x200/f9a8d4/9f1239?text=Photo+2+Error'"/>
+            </div>
+            
+            <!-- Signature -->
+            <p class="font-cursive text-3xl md:text-4xl text-pink-500 mt-4 font-bold">
+                With all my love
+            </p>
+
+            <!-- Surprise Button 1 -->
+            <button id="surpriseButton" class="mt-8 bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 px-6 rounded-full transition-all duration-300 transform hover:scale-110 shadow-lg">
+                Click for a surprise! 🎁
+            </button>
+
+            <!-- Surprise Button 2 (Initially Hidden) -->
+            <button id="surpriseButton2" class="hidden mt-4 bg-rose-500 hover:bg-rose-600 text-white font-bold py-3 px-6 rounded-full transition-all duration-300 transform hover:scale-110 shadow-lg">
+                Wait, one more... ❤️
+            </button>
+
+            <!-- Surprise Button 3 (Initially Hidden) -->
+            <button id="surpriseButton3" class="hidden mt-4 bg-purple-500 hover:bg-purple-600 text-white font-bold py-3 px-6 rounded-full transition-all duration-300 transform hover:scale-110 shadow-lg">
+                Ek aakhri... (Pakka!)
+            </button>
+
+            <!-- Hidden Surprise Message 1 -->
+            <div id="surpriseMessage" class="hidden mt-6 p-4 bg-pink-100 rounded-lg border-2 border-pink-300">
+                <p class="text-2xl text-pink-700 font-cursive">
+                    Surprise!
+                </p>
+                <p class="text-gray-700 text-lg mt-2">
+                    Just an extra reminder that you're the most amazing person I know. Every day with you is a gift!
+                </p>
+            </div>
+
+            <!-- Hidden Surprise Message 2 -->
+            <div id="surpriseMessage2" class="hidden mt-6 p-4 bg-rose-100 rounded-lg border-2 border-rose-300">
+                <p class="text-2xl text-rose-700 font-cursive">
+                    P.S...
+                </p>
+                <p class="text-gray-700 text-lg mt-2">
+                    I love you more than all the stars in the sky! 😘
+                </p>
+            </div>
+
+            <!-- Hidden Surprise Message 3 (Your Hindi Message) -->
+            <div id="surpriseMessage3" class="hidden mt-6 p-4 bg-purple-100 rounded-lg border-2 border-purple-300 text-left">
+                <p class="text-2xl text-purple-700 font-cursive text-center mb-4">
+                    Meri pyaari dua...
+                </p>
+                <p class="text-gray-700 text-lg mt-2 leading-relaxed">
+                    Aap meri zindagi ka woh haseen hissa hain jo har din ko khoobsurat bana deta hai.
+                    Aapki muskurahat mere dil ko sukoon deti hai,
+                    aur aapka saath mujhe duniya ki har khushi se badhkar lagta hai.
+                </p>
+                <p class="text-gray-700 text-lg mt-4 leading-relaxed">
+                    Shayd main lafzon mein sab kuch na keh paun,
+                    par mera dil aap se har pal ek hi baat kehna chahta hai—
+                    aap bohot khaas hain, bohot anmol hain, aur mere liye sabse zyada pyaari hain.
+                </p>
+                <p class="text-gray-700 text-lg mt-4 leading-relaxed">
+                    Khuda aapki zindagi mein hamesha khushiyan barsata rahe,
+                    aur mera pyaar aapko har pal mehsoos hota rahe.
+                </p>
+                <p class="text-gray-700 text-xl font-bold text-center mt-6">
+                    I love you, meri pyaari dua.
+                    Hamesha. ❤️
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- JavaScript for floating hearts/kisses and surprise button -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const body = document.body;
+
+            // --- Floating Particles ---
+            function createParticle() {
+                const particle = document.createElement('span');
+                particle.classList.add('particle');
+                
+                // Use different heart and kiss emojis for variety
+                const particles = ['❤️', '💖', '💗', '💓', '😘', '💋', '🥰'];
+                particle.innerHTML = particles[Math.floor(Math.random() * particles.length)];
+                
+                // Randomize starting position and animation
+                particle.style.left = `${Math.random() * 100}vw`;
+                particle.style.animationDuration = `${Math.random() * 5 + 6}s`; // 6-11 seconds
+                particle.style.opacity = Math.random() * 0.5 + 0.4; // 0.4 - 0.9 opacity
+                particle.style.fontSize = `${Math.random() * 1 + 0.75}rem`; // 0.75 - 1.75rem size
+
+                body.appendChild(particle);
+
+                // Remove the particle after its animation finishes
+                setTimeout(() => {
+                    particle.remove();
+                }, 11000); // 11 seconds (matches max animation duration)
+            }
+
+            // Create a new particle every 250ms
+            setInterval(createParticle, 250);
+
+            
+            // --- Surprise Button Logic ---
+            const surpriseButton = document.getElementById('surpriseButton');
+            const surpriseMessage = document.getElementById('surpriseMessage');
+            
+            const surpriseButton2 = document.getElementById('surpriseButton2');
+            const surpriseMessage2 = document.getElementById('surpriseMessage2');
+            
+            const surpriseButton3 = document.getElementById('surpriseButton3');
+            const surpriseMessage3 = document.getElementById('surpriseMessage3');
+
+            if (surpriseButton && surpriseMessage && surpriseButton2 && surpriseMessage2 && surpriseButton3 && surpriseMessage3) {
+                
+                // First Button Click
+                surpriseButton.addEventListener('click', () => {
+                    surpriseMessage.classList.remove('hidden');
+                    surpriseMessage.classList.add('surprise-animation');
+                    surpriseButton.style.display = 'none';
+
+                    // Show the second button
+                    surpriseButton2.classList.remove('hidden');
+                    surpriseButton2.classList.add('surprise-animation');
+                });
+
+                // Second Button Click
+                surpriseButton2.addEventListener('click', () => {
+                    surpriseMessage2.classList.remove('hidden');
+                    surpriseMessage2.classList.add('surprise-animation');
+                    surpriseButton2.style.display = 'none';
+
+                    // Show the third button!
+                    surpriseButton3.classList.remove('hidden');
+                    surpriseButton3.classList.add('surprise-animation');
+                });
+
+                // Third Button Click
+                surpriseButton3.addEventListener('click', () => {
+                    surpriseMessage3.classList.remove('hidden');
+                    surpriseMessage3.classList.add('surprise-animation');
+                    surpriseButton3.style.display = 'none';
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
+
